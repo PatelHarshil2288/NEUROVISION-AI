@@ -2,6 +2,8 @@
 
 NEUROVISION AI is being rebuilt as a browser-based neural-network learning and visualization platform. The web implementation is a greenfield project; it does not depend on the earlier desktop application's model, dataset cache, or checkpoints.
 
+[Quick start](#backend-quick-start) · [Frontend](#frontend-quick-start) · [Project resources](#project-resources) · [Proposed roadmap](#proposed-roadmap)
+
 [![Backend CI](https://github.com/PatelHarshil2288/NEUROVISION-AI/actions/workflows/backend.yml/badge.svg?branch=main)](https://github.com/PatelHarshil2288/NEUROVISION-AI/actions/workflows/backend.yml)
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue.svg)](backend/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -86,3 +88,22 @@ See [backend/README.md](backend/README.md) for the API contract and configuratio
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
+
+## Proposed roadmap
+
+Ideas below are not promises of implemented functionality:
+
+1. **Improve onboarding:** add a short guided tour connecting a drawn digit to
+   activations and the prediction; test keyboard navigation, reduced motion
+   and WebGL-unavailable states.
+2. **Make evaluations easier to interpret:** document comparison eligibility
+   and dataset/checkpoint provenance beside the analytics controls; add
+   regression tests for mismatched reports and unavailable checkpoints.
+3. **Broaden learning experiments:** compare supported architectures on the
+   same split and explain where the detailed MLP-only visualization is
+   unavailable; avoid tuning against the official test set.
+4. **Prepare for deployment only after design review:** define authentication,
+   isolation, durable quotas and resource limits for multi-user training.
+   Current local-only safeguards are not public-deployment security.
+
+Research: [W3C keyboard-interface guidance](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) and [Google documentation practices](https://google.github.io/styleguide/docguide/best_practices.html).

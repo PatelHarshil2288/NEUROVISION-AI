@@ -86,3 +86,11 @@ Open the frontend's `/training` page. The lab permits one CPU job at a time, at 
 The lab requires existing local MNIST files and never downloads them in response to a web request. Its `artifacts/training-lab/best.pt` and `latest.pt` are separate from the inference checkpoint and are overwritten by the next lab experiment. Starting a job does not change the loaded prediction model. Checkpoint metadata records the subset sizes.
 
 `GET /api/v1/training` reports local job status and `POST /api/v1/training` accepts only `{"epochs": 1}` through `{"epochs": 3}`. Both endpoints require direct loopback clients and a local host, reject forwarded requests, and check browser origins. These checks and per-process limits are **not** authentication or public quotas: do not expose the enabled service to the internet, run it behind a reverse proxy, or run multiple worker processes. Public training requires separate authentication, shared durable quotas and resource-isolated workers before it can be enabled.
+
+## Proposed backend next steps
+
+- Add regression cases for checkpoint/report provenance mismatches and registry recovery.
+- Document and compare inference latency across the supported architectures using a repeatable local benchmark.
+- Design authentication, isolated workers and shared quotas before considering a public training service; these are not currently provided.
+
+See the [project roadmap](../README.md#proposed-roadmap) for the cross-component plan.

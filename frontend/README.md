@@ -34,4 +34,12 @@ The `/training` page displays actual bounded local training progress, epoch curv
 
 The `/explorer` page compares ReLU, Leaky ReLU (slope 0.01), sigmoid, tanh, and the tanh approximation of GELU, including derivatives and a hypothetical neuron sandbox. The separate parameter explorer reads the loaded inference checkpoint's actual weights and biases, showing per-layer histograms, sign counts, and strongest/weakest weights by magnitude. Sandbox changes never alter a model.
 
-The `/analytics` page shows the checkpoint-matched official test report, confusion matrix, per-class metrics and filterable error examples. Select an error or use the current tab's Digit Studio input to view all class probabilities, backend inference latency and a target-selectable signed pixel gradient. Sensitivity is a local approximation, not an explanation of reasoning. Model comparison is not yet implemented; it would require a second model evaluated on the same test data. Follow the [analytics report instructions](../backend/README.md#analytics-report) to generate the report locally.
+The `/analytics` page shows the checkpoint-matched official test report, confusion matrix, per-class metrics and filterable error examples. Select an error or use the current tab's Digit Studio input to view all class probabilities, backend inference latency and a target-selectable signed pixel gradient. Sensitivity is a local approximation, not an explanation of reasoning. The page also supports evaluation and comparison of approved checkpoints with matching dataset and split fingerprints. Follow the [analytics report instructions](../backend/README.md#analytics-report) to generate the report locally.
+
+## Proposed frontend next steps
+
+- Add a guided path from Digit Studio to the Observatory and Analytics, with explicit model-readiness states.
+- Test keyboard operation, reduced-motion behavior and the experience when WebGL is unavailable.
+- Explain comparison prerequisites and MLP-only visualization limits in context.
+
+See the [project roadmap](../README.md#proposed-roadmap).
